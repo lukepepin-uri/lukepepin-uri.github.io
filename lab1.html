@@ -82,13 +82,11 @@
   </main>
 
   <!-- Client-side Logic for Manual Verification -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
   <script>
     async function sha256(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-      return hashHex;
+      // Using CryptoJS so it works on the file:// protocol without a secure context
+      return CryptoJS.SHA256(message).toString(CryptoJS.enc.Hex);
     }
 
     const T1_U = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
