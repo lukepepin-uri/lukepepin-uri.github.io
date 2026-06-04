@@ -1,11 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>hello world</title>
-  </head>
-  <body>
-    <h1>Hello, world!</h1>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Lab Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Cybersecurity Lab</h1>
+    <p class="subtitle">Select a lab to begin your mission.</p>
+  </header>
+
+  <main>
+    <div class="lab-grid">
+      <!-- Lab 1 (Active) -->
+      <a href="lab1.html" class="lab-card active">
+        <h2>Lab 1</h2>
+        <p>Introduction to brute-forcing. Learn to automate login attempts against a target using Python.</p>
+        <div class="status">● Available</div>
+      </a>
+
+      <!-- Labs 2-10 (Locked) -->
+      <div class="lab-card locked">
+        <h2>Lab 2</h2>
+        <p>Hashing & Password Cracking. Reverse engineered password hashes using dictionaries.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 3</h2>
+        <p>Salted Hashes. Defeat advanced password protections using salt tables.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 4</h2>
+        <p>Web Vulnerabilities. Identify and exploit basic web misconfigurations.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 5</h2>
+        <p>SQL Injection Basics. Extract sensitive data from a vulnerable database.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 6</h2>
+        <p>Advanced SQLi. Blind SQL injection techniques.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 7</h2>
+        <p>Cross-Site Scripting (XSS). Steal session cookies via injected scripts.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 8</h2>
+        <p>Network Reconnaissance. Port scanning and service enumeration.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 9</h2>
+        <p>Privilege Escalation. Escalate from a standard user to root access.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="lab-card locked">
+        <h2>Lab 10</h2>
+        <p>Capture the Flag. Combine all skills in a final capstone challenge.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+    </div>
+  </main>
+</body>
 </html>
