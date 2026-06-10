@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 2: Simple Worm</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="index.html" class="back-link">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        Back to Dashboard
+      </a>
+    </nav>
+    
+    <header style="padding-top: 1rem;">
+      <h1>Lab 2: Self-Replicating Script (Worm)</h1>
+      <p class="subtitle">Mission: Build a python script that replicates and spreads to neighboring files.</p>
+    </header>
+
+    <div class="lab-container">
+      <!-- Instructions -->
+      <div class="instructions-panel">
+        <h2>Mission Briefing</h2>
+        <p>In this lab, you will explore the basic mechanics of self-replicating software (worms). You will construct a Python script (<code>worm.py</code>) that, when executed, reads its own source code and prepends it to all other Python files within its directory. You must ensure the target scripts preserve their original behavior and do not get double-infected.</p>
+        
+        <p><strong>Core Requirements:</strong></p>
+        <ul>
+          <li><strong>Execution Output:</strong> The worm must print a statement warning the user (e.g., <code>"Worm executed! Keep your software updated."</code>).</li>
+          <li><strong>Self-Discovery:</strong> The script must dynamically read its own file contents. Do not hardcode the source code.</li>
+          <li><strong>Propagation:</strong> The script must loop through all files in the current folder, select target files ending in <code>.py</code>, and prepend itself to them.</li>
+          <li><strong>Safety/Idempotency:</strong> The script must use a unique signature (<code># WORM-SIGNATURE</code>) to identify already infected files, preventing infinite duplicate infection loops.</li>
+          <li><strong>Host Preservation:</strong> The original code in target files must remain fully intact and execute normally right after the worm code executes.</li>
+        </ul>
+        
+        <p><strong>Instructions:</strong></p>
+        <ol style="color: #ccc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+          <li style="margin-bottom: 0.5rem;">Download <code>starter_worm.py</code>, <code>victim.py</code>, and <code>verify.py</code> to the same local folder.</li>
+          <li style="margin-bottom: 0.5rem;">Rename <code>starter_worm.py</code> to <code>worm.py</code>.</li>
+          <li style="margin-bottom: 0.5rem;">Implement the TODOs in <code>worm.py</code> to build the self-replication logic.</li>
+          <li style="margin-bottom: 0.5rem;">Test your worm by running <code>python3 worm.py</code> and verifying if <code>victim.py</code> gets prepended.</li>
+          <li style="margin-bottom: 0.5rem;">Run the automated verification script: <code>python3 verify.py</code>.</li>
+          <li>If all checks pass, the script will output the verification flag. Paste it below to finish.</li>
+        </ol>
+
+        <div class="download-section">
+          <h3>Required Files:</h3>
+          <a href="labs/lab2/starter_worm.py" download class="download-btn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            starter_worm.py (Starter Code)
+          </a>
+          <a href="labs/lab2/victim.py" download class="download-btn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            victim.py (Target Script)
+          </a>
+          <a href="labs/lab2/verify.py" download class="download-btn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            verify.py (Verification Script)
+          </a>
+        </div>
+      </div>
+
+      <!-- Verification Form (Manual Verification) -->
+      <div class="login-panel">
+        <h3>Submit Verification Flag</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; text-align: center;">Enter the verification flag output by verify.py to complete the mission.</p>
+        
+        <form id="lab-verification-form">
+          <div class="form-group">
+            <label for="flag">Verification Flag</label>
+            <input type="text" id="flag" placeholder="FLAG{...}" required>
+          </div>
+          <button type="submit">Verify Flag</button>
+          <div id="verification-message"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Client-side Logic for Manual Verification -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script>
+    async function sha256(message) {
+      return CryptoJS.SHA256(message).toString(CryptoJS.enc.Hex);
+    }
+
+    // SHA-256 of "FLAG{WORM_PROPAGATED_SUCCESSFULLY}"
+    const EXPECTED_HASH = "56efc931c5c677b25d419a1dcca5eac9d67aea5fb085ca3af8d15b69275e3b43";
+
+    document.getElementById('lab-verification-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const flagInput = document.getElementById('flag').value.trim();
+      const msgDiv = document.getElementById('verification-message');
+      
+      msgDiv.className = '';
+      msgDiv.textContent = 'Verifying...';
+      
+      const inputHash = await sha256(flagInput);
+      
+      setTimeout(() => {
+        if (inputHash === EXPECTED_HASH) {
+          msgDiv.className = 'success';
+          msgDiv.textContent = 'Verification successful! Task complete.';
+        } else {
+          msgDiv.className = 'error';
+          msgDiv.textContent = 'Verification failed: invalid flag.';
+        }
+      }, 500); 
+    });
+  </script>
+</body>
+</html>
