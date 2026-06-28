@@ -5,6 +5,8 @@ This repository hosts a Cybersecurity Lab website for coworkers, built to be dep
 ## Features
 - A dashboard displaying a curriculum of 10 labs.
 - **Lab 1 (Authentication Attacks)** is fully implemented, allowing users to practice Python scripting to brute force a simulated backend.
+- **Lab 2 (Simple Worm)** is fully implemented, allowing users to practice creating self-replicating scripts.
+- **Lab 3 (Cryptography & PKI)** is fully implemented, introducing RSA encryption and decryption using the Python `cryptography` library.
 - Downloadable resources including the target `login.py` script, a 1000-word password dictionary (`psw1000.txt`) and a starter code script.
 
 ## Setup & Deployment

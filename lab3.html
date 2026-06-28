@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3: Cryptography & PKI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="index.html" class="back-link">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        Back to Dashboard
+      </a>
+    </nav>
+    
+    <header style="padding-top: 1rem;">
+      <h1>Lab 3: Secure Communications</h1>
+      <p class="subtitle">Mission: Implement Public Key Cryptography to protect messages over a public channel.</p>
+    </header>
+
+    <div class="lab-container">
+      <!-- Instructions -->
+      <div class="instructions-panel">
+        <h2>Mission Briefing</h2>
+        <p>Alice and Bob need to communicate over a widely accessible, untrusted packet network (like the Internet). If they send messages in plain text, anyone (like Eve) can intercept and read them.</p>
+        
+        <p>Your objective is to use Asymmetric Cryptography (RSA) so that Alice can securely send a message to Bob that only Bob can read.</p>
+        
+        <p><strong>Tasks:</strong></p>
+        <ul>
+          <li><strong>Step 1:</strong> Act as Bob and generate an RSA Public and Private Key pair.</li>
+          <li><strong>Step 2:</strong> Act as Alice and encrypt a secret message using Bob's Public Key.</li>
+          <li><strong>Step 3:</strong> Act as Bob again and decrypt the message using your Private Key to reveal the original text.</li>
+        </ul>
+        
+        <p><strong>Instructions:</strong></p>
+        <ol style="color: #ccc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+          <li style="margin-bottom: 0.5rem;">Download the starter script below.</li>
+          <li style="margin-bottom: 0.5rem;">Open your terminal and install the required library: <code>pip install cryptography</code></li>
+          <li style="margin-bottom: 0.5rem;">Open <code>lab3_crypto.py</code> in Visual Studio Code.</li>
+          <li style="margin-bottom: 0.5rem;">Follow the <code>TODO</code> comments in the file to complete the encryption and decryption logic.</li>
+          <li>Run your script. If successful, you will decrypt a secret mission code. Enter it into the verification form!</li>
+        </ol>
+
+        <div class="download-section">
+          <h3>Required Files:</h3>
+          <a href="downloads/lab3_crypto.py" download class="download-btn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            lab3_crypto.py (Starter Code)
+          </a>
+        </div>
+      </div>
+
+      <!-- Login Form (Manual Verification) -->
+      <div class="login-panel">
+        <h3>Mission Verification</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; text-align: center;">Enter the decrypted secret code to prove success.</p>
+        
+        <form id="lab-login-form">
+          <div class="form-group">
+            <label for="secret_code">Decrypted Secret Code</label>
+            <input type="text" id="secret_code" placeholder="e.g. ALPHA-BRAVO" required>
+          </div>
+          <button type="submit">Verify Code</button>
+          <div id="login-message"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script>
+    async function sha256(message) {
+      return CryptoJS.SHA256(message).toString(CryptoJS.enc.Hex);
+    }
+
+    // The secret code is "QUANTUM-SECURE-99"
+    const TARGET_CODE_HASH = "8f30ef95f0851ec6a524ad722971207e4d262586bf0912bf22bc68de65e2363f"; // Hash of "quantum-secure-99"
+
+    document.getElementById('lab-login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const code = document.getElementById('secret_code').value.trim().toLowerCase();
+      const msgDiv = document.getElementById('login-message');
+      
+      msgDiv.className = '';
+      msgDiv.textContent = 'Verifying...';
+      
+      const codeHash = await sha256(code);
+      
+      setTimeout(() => {
+        if (codeHash === TARGET_CODE_HASH) {
+          msgDiv.className = 'success';
+          msgDiv.textContent = 'Verification successful! Flag: FLAG{RSA_MASTER}';
+        } else {
+          msgDiv.className = 'error';
+          msgDiv.textContent = 'Verification failed: incorrect secret code.';
+        }
+      }, 500); 
+    });
+  </script>
+</body>
+</html>
