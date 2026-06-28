@@ -3,72 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cybersecurity Lab Dashboard</title>
+  <title>MOTY Midterms</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1>Cybersecurity Lab</h1>
-    <p class="subtitle">Select a lab to begin your mission.</p>
-  </header>
 
-  <main>
-    <div class="lab-grid">
-      <!-- Lab 1 (Active) -->
-      <a href="lab1.html" class="lab-card active">
-        <h2>Lab 1</h2>
-        <p>Introduction to brute-forcing. Learn to automate login attempts against a target using Python.</p>
-        <div class="status">● Available</div>
-      </a>
+  <!-- LOADING OVERLAY -->
+  <div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
 
-      <!-- Labs 2-10 (Locked) -->
-      <div class="lab-card locked">
-        <h2>Lab 2</h2>
-        <p>Hashing & Password Cracking. Reverse engineered password hashes using dictionaries.</p>
-        <div class="status">🔒 Locked</div>
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="view active-view">
+    <div class="glass-panel">
+      <h1>MOTY Midterms</h1>
+      <p class="subtitle">Enter your first name to begin.</p>
+      <form id="login-form">
+        <input type="text" id="name-input" placeholder="First Name" required autocomplete="off">
+        <button type="submit" class="btn primary-btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- INFO VIEW -->
+  <div id="info-view" class="view hidden">
+    <div class="glass-panel">
+      <h2>Welcome, <span id="welcome-name"></span>!</h2>
+      <div class="info-content">
+        <p><strong>Arrival:</strong> 7:00 PM</p>
+        <p><strong>Start Time:</strong> 8:30 PM</p>
+        <hr>
+        <p>
+          Tonight's goal is to determine the presentation themes. You will suggest a theme for every member, including yourself.
+        </p>
+        <p>
+          After submission, the responses will be run through an LLM to assign themes that maximize everyone's happiness, with a <strong>3x multiplier</strong> on the theme you chose for yourself!
+        </p>
+        <p>
+          Results will be sealed and sent in a zip file later tonight.
+        </p>
       </div>
-      <div class="lab-card locked">
-        <h2>Lab 3</h2>
-        <p>Salted Hashes. Defeat advanced password protections using salt tables.</p>
-        <div class="status">🔒 Locked</div>
+      <button id="btn-start-input" class="btn primary-btn">Start Suggesting Themes</button>
+    </div>
+  </div>
+
+  <!-- INPUT VIEW (For Attendees) -->
+  <div id="input-view" class="view hidden">
+    <div class="header">
+      <h2>Theme Suggestions</h2>
+      <p>Assign a presentation theme to each member. You can leave some blank.</p>
+    </div>
+    
+    <form id="theme-form">
+      <div id="attendees-grid" class="grid-container">
+        <!-- Rendered via JS -->
       </div>
-      <div class="lab-card locked">
-        <h2>Lab 4</h2>
-        <p>Web Vulnerabilities. Identify and exploit basic web misconfigurations.</p>
-        <div class="status">🔒 Locked</div>
+      <div class="action-bar">
+        <button type="submit" class="btn submit-btn">Submit All Themes</button>
       </div>
-      <div class="lab-card locked">
-        <h2>Lab 5</h2>
-        <p>SQL Injection Basics. Extract sensitive data from a vulnerable database.</p>
-        <div class="status">🔒 Locked</div>
-      </div>
-      <div class="lab-card locked">
-        <h2>Lab 6</h2>
-        <p>Advanced SQLi. Blind SQL injection techniques.</p>
-        <div class="status">🔒 Locked</div>
-      </div>
-      <div class="lab-card locked">
-        <h2>Lab 7</h2>
-        <p>Cross-Site Scripting (XSS). Steal session cookies via injected scripts.</p>
-        <div class="status">🔒 Locked</div>
-      </div>
-      <div class="lab-card locked">
-        <h2>Lab 8</h2>
-        <p>Network Reconnaissance. Port scanning and service enumeration.</p>
-        <div class="status">🔒 Locked</div>
-      </div>
-      <div class="lab-card locked">
-        <h2>Lab 9</h2>
-        <p>Privilege Escalation. Escalate from a standard user to root access.</p>
-        <div class="status">🔒 Locked</div>
-      </div>
-      <div class="lab-card locked">
-        <h2>Lab 10</h2>
-        <p>Capture the Flag. Combine all skills in a final capstone challenge.</p>
-        <div class="status">🔒 Locked</div>
+    </form>
+  </div>
+
+  <!-- READONLY VIEW (For Non-Attendees) -->
+  <div id="readonly-view" class="view hidden">
+    <div class="glass-panel">
+      <h2>You said you wouldn't attend.</h2>
+      <p class="subtitle">Here is all the current data from attendees.</p>
+      <div id="readonly-data-container" class="data-container">
+        <!-- Rendered via JS -->
       </div>
     </div>
-  </main>
+  </div>
+
+  <!-- SUCCESS VIEW -->
+  <div id="success-view" class="view hidden">
+    <div class="glass-panel">
+      <h2>Success!</h2>
+      <p>Your suggestions have been recorded.</p>
+      <p>Wait for the final zip file later tonight to see your assigned theme!</p>
+    </div>
+  </div>
+
+  <!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
+  <script type="module" src="app.js"></script>
 </body>
 </html>
